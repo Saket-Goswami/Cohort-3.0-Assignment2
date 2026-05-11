@@ -1,0 +1,164 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.app-wrapper {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+}
+
+/* --- PANELS --- */
+.panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 40px 60px;
+}
+
+.panel-left { background-color: #ffffff; }
+.panel-right { background-color: #b52f24; color: #ffffff; align-items: flex-end; }
+
+/* --- HEADER --- */
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.logo { font-size: 24px; font-weight: 900; color: #1a362d; letter-spacing: 1px; }
+
+.search-bar {
+    background-color: #f3f3f3;
+    padding: 10px 20px;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #888;
+    font-size: 14px;
+    width: 220px;
+}
+.search-icon { width: 16px; height: 16px; }
+
+/* =========================================
+   YOUR RECOMMENDED FLEXBOX LAYOUT FIX
+   ========================================= */
+.container {
+    display: flex;
+    flex: 1; /* Takes up the rest of the height below the header */
+    margin-top: 40px;
+}
+
+.classification {
+    width: 120px; /* Fixed width sidebar acts as a physical barrier */
+    flex-shrink: 0;
+    display: flex;
+    align-items: center; /* Vertically centers the text */
+    justify-content: center;
+}
+
+.vertical-title {
+    transform: rotate(-90deg); /* Rotates inside its safe container */
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: 75px; 
+    color: #1a362d;
+    white-space: nowrap;
+}
+
+.main-content {
+    flex: 1; /* Takes the remaining horizontal space */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Vertically centers the list */
+    padding-left: 30px; /* Safe padding away from the text */
+}
+
+.list-item {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #f0f0f0;
+    width: 250px;
+    padding-bottom: 8px;
+    align-items: flex-start;
+}
+
+.red-dot {
+    width: 6px;
+    height: 6px;
+    background-color: #b52f24;
+    border-radius: 50%;
+    margin-top: 6px;
+}
+
+.item-text label { display: block; font-size: 12px; font-weight: 800; color: #000; }
+.item-text p { font-size: 16px; color: #555; margin-top: 4px; }
+
+
+/* --- RIGHT SIDE CONTENT --- */
+.top-nav { display: flex; gap: 30px; margin-top: 10px; }
+.top-nav a { color: #fff; text-decoration: none; font-size: 14px; opacity: 0.9; }
+
+.product-info {
+    width: 400px;
+    margin-top: auto;
+    margin-bottom: 40px;
+}
+
+.product-title {
+    font-family: 'Georgia', serif;
+    font-size: 60px;
+    line-height: 1.05;
+    font-weight: 500;
+    margin-bottom: 40px;
+}
+
+/* Specs Grid */
+.specs-grid { display: flex; align-items: center; gap: 25px; margin-bottom: 40px; }
+.spec-icon-box { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.bug-svg { width: 50px; height: 50px; stroke: rgba(255,255,255,0.9); }
+.spec-icon-box span { font-size: 13px; opacity: 0.9; }
+.spec-divider { width: 1px; height: 100px; background-color: rgba(255, 255, 255, 0.4); }
+.spec-list { display: flex; flex-direction: column; gap: 15px; }
+.detail-row { display: flex; gap: 12px; align-items: flex-start; }
+.detail-row .icon { font-size: 16px; opacity: 0.8; }
+.detail-row label { display: block; font-size: 13px; opacity: 0.9; }
+.detail-row p { font-size: 15px; font-weight: bold; margin-top: 2px; }
+
+/* Action Area */
+.price-text { font-size: 42px; color: #eed6b4; margin-bottom: 25px; }
+.toggles-wrapper { display: flex; flex-direction: column; gap: 15px; margin-bottom: 30px; }
+
+/* Custom Toggles */
+.custom-toggle { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.custom-toggle input { display: none; }
+.toggle-slider { width: 36px; height: 18px; background-color: rgba(255, 255, 255, 0.3); border-radius: 18px; position: relative; transition: 0.3s; }
+.toggle-slider::before { content: ""; position: absolute; width: 14px; height: 14px; background-color: white; border-radius: 50%; top: 2px; left: 2px; transition: 0.3s; }
+.custom-toggle input:checked + .toggle-slider { background-color: #eed6b4; }
+.custom-toggle input:checked + .toggle-slider::before { transform: translateX(18px); }
+.toggle-label { font-size: 14px; opacity: 0.9; }
+
+.btn-add { background-color: #eed6b4; color: #333; border: none; padding: 15px 35px; border-radius: 8px; font-weight: 700; font-size: 15px; cursor: pointer; }
+
+/* --- CENTERED JAR --- */
+.centered-jar {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+    pointer-events: none;
+}
+.centered-jar img { height: 85vh; filter: drop-shadow(10px 20px 35px rgba(0,0,0,0.4)); }

@@ -1,0 +1,134 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #000;
+    color: #fff;
+    padding: 20px 50px;
+}
+
+/* --- DESIGN 1: NAVBAR (FLEXBOX) --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.btn-get-started {
+    background-color: #1a1a1a;
+    color: white;
+    border: 1px solid #333;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* --- TITLE & FILTERS --- */
+.content-wrapper {
+    text-align: center;
+    margin-top: 60px;
+}
+
+.main-title {
+    font-size: 80px;
+    margin-bottom: 30px;
+}
+
+/* --- DESIGN 2: FILTER BUTTONS (FLEXBOX) --- */
+.filter-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 50px;
+}
+
+.filter-btn {
+    background-color: #1a1a1a;
+    color: #777;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filter-btn.active {
+    background-color: #ff4d00; /* Bright Orange */
+    color: white;
+}
+
+/* --- DESIGN 3: BLOG GRID (FLEXBOX & POSITION) --- */
+.blog-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap; /* Responsive */
+}
+
+.blog-card {
+    background-color: #0d0d0d;
+    width: 380px;
+    border-radius: 25px;
+    overflow: hidden;
+    text-align: left;
+}
+
+.image-container {
+    position: relative; /* Required for Absolute tagging */
+    width: 100%;
+    height: 250px;
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.category-tag {
+    position: absolute; /* Positioned relative to image-container */
+    bottom: -15px;
+    left: 20px;
+    background-color: #2a140a;
+    color: #ff6a00;
+    padding: 5px 15px;
+    border-radius: 15px;
+    font-size: 12px;
+}
+
+.card-content {
+    padding: 30px 20px 20px 20px;
+}
+
+.card-content h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.date {
+    color: #555;
+    font-size: 14px;
+}
